@@ -9,7 +9,7 @@ public class Recipiente {
     private String estado;
     private List<Ingrediente> ingredientes;
 
-    public Recipiente(String nombre) {
+        public Recipiente(String nombre) {
         this.estado = "vacio";
         this.ingredientes = new ArrayList<>();
         this.nombre = nombre;

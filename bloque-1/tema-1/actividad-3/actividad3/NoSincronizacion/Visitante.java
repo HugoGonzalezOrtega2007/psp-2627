@@ -11,7 +11,7 @@ public class Visitante implements Runnable{
 
     @Override
     public void run() {
-        for (int i = 0; i < veces; i++) {
+        for (int i = 0; i <veces; i++) {
             aforo.incrementar();
         }
     }

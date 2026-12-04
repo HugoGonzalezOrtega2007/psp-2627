@@ -4,6 +4,7 @@ import java.time.LocalTime;
 
 public class Cocinero {
     private String nombre;
+    private PasoReceta paso;
 
     public Cocinero(String nombre) {
         this.nombre = nombre;

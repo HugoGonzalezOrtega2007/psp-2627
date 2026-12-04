@@ -26,6 +26,5 @@ public class Trozo implements Runnable {
             Thread.currentThread().interrupt();
             System.out.println("[hilo-" + this.id + "] Me interrumpieron");
         }
-
     }
 }

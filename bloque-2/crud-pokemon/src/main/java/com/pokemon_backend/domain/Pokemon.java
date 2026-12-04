@@ -1,3 +1,5 @@
+package com.pokemon_backend.domain;
+
 public class Pokemon {
     private int id;
     private String name;
@@ -6,7 +8,7 @@ public class Pokemon {
     private int order;
     private int weight;
 
-    public Pokemon(int base_experience, int id, String name, int order, String type, int weight) {
+    public Pokemon(int id, int base_experience, String name, int order, String type, int weight) {
         this.base_experience = base_experience;
         this.id = id;
         this.name = name;

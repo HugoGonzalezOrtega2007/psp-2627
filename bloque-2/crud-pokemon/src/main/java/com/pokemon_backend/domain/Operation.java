@@ -46,7 +46,6 @@ public class Operation {
         return result;
     }
 
-
     public void calculate() throws OperationNotSupported {
         switch (sign) {
             case "sum":

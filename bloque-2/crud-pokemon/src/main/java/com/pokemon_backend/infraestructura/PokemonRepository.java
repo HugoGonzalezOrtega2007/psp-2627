@@ -31,7 +31,7 @@ public class PokemonRepository {
     }
 
     public void createPokemon(Pokemon pokemon) {
-        String sql = "INSERT INTO pokemon (id, name, type, base_experience, order, weight) VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO pokemon (id, name, type, base_experience, \"order\", weight) VALUES (?, ?, ?, ?, ?, ?)";
         jdbcTemplate.update(
                 sql,
                 pokemon.getId(),
@@ -44,10 +44,10 @@ public class PokemonRepository {
     }
 
     public List<Pokemon> getPokemon() {
-        String sql = "SELECT id, name, type, base_experience, order, weight FROM pokemon";
+        String sql = "SELECT id, name, type, base_experience, \"order\", weight FROM pokemon";
         return jdbcTemplate.query(sql, (rs, rowNum) -> new Pokemon(
-                rs.getInt("id"),
                 rs.getInt("base_experience"),
+                rs.getInt("id"),
                 rs.getString("name"),
                 rs.getInt("order"),
                 rs.getString("type"),
@@ -56,21 +56,20 @@ public class PokemonRepository {
     }
 
     public Pokemon getPokemonById(int id) {
-        String sql = "SELECT id, name, type, base_experience, order, weight FROM pokemon WHERE id = ?";
-        Pokemon results = jdbcTemplate.queryForObject(sql, (rs, rowNum) -> new Pokemon(
-                rs.getInt("id"),
+        String sql = "SELECT id, name, type, base_experience, \"order\", weight FROM pokemon WHERE id = ?";
+        List<Pokemon> results = jdbcTemplate.query(sql, (rs, rowNum) -> new Pokemon(
                 rs.getInt("base_experience"),
+                rs.getInt("id"),
                 rs.getString("name"),
                 rs.getInt("order"),
                 rs.getString("type"),
                 rs.getInt("weight")
         ), id);
-
-        return results;
+        return results.isEmpty() ? null : results.get(0);
     }
 
     public void updatePokemon(Pokemon pokemon) {
-        String sql = "UPDATE pokemon SET name = ?, type = ?, base_experience = ?, order = ?, weight = ? WHERE id = ?";
+        String sql = "UPDATE pokemon SET name = ?, type = ?, base_experience = ?, \"order\" = ?, weight = ? WHERE id = ?";
         jdbcTemplate.update(
                 sql,
                 pokemon.getName(),
